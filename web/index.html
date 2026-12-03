@@ -1,1 +1,109 @@
-<!-- init -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LocalShare — Wi-Fi File &amp; Clipboard Transfer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="card topbar">
+        <div class="brand">
+          <div class="brand-icon">LS</div>
+          <div>
+            <div class="brand-title">LocalShare</div>
+            <div class="brand-sub">Instant Wi-Fi File &amp; Clipboard Transfer (Zero Cloud)</div>
+          </div>
+        </div>
+        <div class="status-pill" id="status-pill">Connecting...</div>
+      </header>
+
+      <main class="main-grid">
+        <aside class="card qr-card">
+          <h2 class="section-title">Scan from Phone / Tablet</h2>
+          <div class="qr-frame">
+            <canvas id="qr-canvas" width="210" height="210"></canvas>
+          </div>
+          <div class="lan-url-box" id="lan-url-box">http://...</div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-copy-url" type="button">Copy URL</button>
+            <button class="btn" id="btn-download-qr" type="button">Download QR SVG</button>
+          </div>
+          <p class="brand-sub">
+            Open the URL above on any device connected to the same Wi-Fi network.
+          </p>
+        </aside>
+
+        <div class="right-stack">
+          <section class="card">
+            <div class="section-head">
+              <h2 class="section-title">Shared Files (<span id="file-count">0</span>)</h2>
+              <div class="btn-row" style="width: auto">
+                <a class="btn btn-sm" id="btn-download-all" href="/api/files-zip">Download All (.zip)</a>
+                <button class="btn btn-sm" id="btn-refresh" type="button">Refresh</button>
+              </div>
+            </div>
+
+            <div class="dropzone" id="dropzone" tabindex="0">
+              <strong>Drop files here or click to choose</strong>
+              <p>Photos, videos, PDFs, ZIPs &mdash; streamed directly over LAN (up to 500 MB/file)</p>
+              <button class="btn btn-primary btn-sm" id="btn-pick-files" type="button">
+                Select Files
+              </button>
+              <input id="file-input" type="file" multiple hidden />
+            </div>
+
+            <div class="progress-wrap" id="progress-wrap">
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+              </div>
+              <div class="progress-label" id="progress-label">Uploading...</div>
+            </div>
+
+            <div class="file-list" id="file-list"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-head">
+              <h2 class="section-title">Live Shared Clipboard</h2>
+            </div>
+
+            <form class="clip-form" id="clip-form">
+              <textarea
+                id="clip-input"
+                dir="auto"
+                placeholder="Paste a link, code snippet, or message (متن یا لینک برای ارسال بین دستگاه‌ها)..."
+                required
+              ></textarea>
+              <button class="btn btn-primary" type="submit">Send Clip</button>
+            </form>
+
+            <div class="clip-list" id="clip-list"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="pin-modal">
+      <form class="card modal-card" id="pin-form">
+        <h2 class="section-title">PIN Required</h2>
+        <p class="brand-sub">Enter the session PIN printed in your LocalShare terminal.</p>
+        <input
+          class="pin-input"
+          id="pin-input"
+          type="password"
+          inputmode="numeric"
+          placeholder="••••"
+          required
+        />
+        <button class="btn btn-primary" type="submit">Unlock</button>
+      </form>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="qr.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
